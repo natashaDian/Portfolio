@@ -1,32 +1,75 @@
 import Image from "next/image";
 import {
+  BookOpenText,
+  Braces,
+  ChartNoAxesCombined,
+  Cloud,
   Code2,
+  Container,
+  Cpu,
   Database,
+  DatabaseZap,
+  FileSpreadsheet,
   Layers3,
   Network,
   Bot,
+  ServerCog,
+  Terminal,
+  Workflow,
+  type LucideIcon,
 } from "lucide-react";
 
-const skills = [
+type SkillGroup = {
+  title: string;
+  icon: LucideIcon;
+  items: {
+    name: string;
+    icon: LucideIcon;
+  }[];
+};
+
+const skills: SkillGroup[] = [
   {
     title: "Database",
     icon: Database,
-    items: ["Oracle EBS", "PL/SQL", "SAP", "PostgreSQL", "MySQL"],
+    items: [
+      { name: "Oracle EBS", icon: DatabaseZap },
+      { name: "PL/SQL", icon: Code2 },
+      { name: "SAP", icon: ServerCog },
+      { name: "PostgreSQL", icon: Database },
+      { name: "MySQL", icon: Database },
+    ],
   },
   {
     title: "Data Engineering",
     icon: Layers3,
-    items: ["Kafka", "Spark", "Docker", "Airflow", "Grafana", "AWS", "GCP"],
+    items: [
+      { name: "Kafka", icon: Network },
+      { name: "Spark", icon: Cpu },
+      { name: "Docker", icon: Container },
+      { name: "Airflow", icon: Workflow },
+      { name: "Grafana", icon: ChartNoAxesCombined },
+      { name: "AWS", icon: Cloud },
+      { name: "GCP", icon: Cloud },
+    ],
   },
   {
     title: "Programming",
     icon: Bot,
-    items: ["Java", "Python", "React"],
+    items: [
+      { name: "Java", icon: Code2 },
+      { name: "Python", icon: Bot },
+      { name: "React", icon: Braces },
+    ],
   },
   {
     title: "Others",
     icon: Network,
-    items: ["Linux", "Excel", "Documentation"],
+    items: [
+      { name: "Linux", icon: Terminal },
+      { name: "Excel", icon: FileSpreadsheet },
+      { name: "Documentation", icon: BookOpenText },
+    ],
   },
 ];
 
@@ -75,42 +118,50 @@ export default function ProfileSection() {
           </div>
         </div>
         <div
-            id="skill"
-            className="flex flex-col gap-6 border-t border-[#1F1825] md:flex-row md:items-center md:justify-between"
-          >
-            <div className="border-b border-[#1F1825] p-6 lg:border-b-0 lg:border-r lg:p-8">
-              <div className="mb-2 flex items-center gap-5">
-                <p className="text-xs font-medium uppercase tracking-[0.36em] text-[#C97B84]">
-                  skill
-                </p>
-              </div>
-              <div className="flex gap-0">
+          id="skill"
+          className="border-t border-[#15111A] px-8 pb-8 pt-4 lg:col-span-2 lg:px-12 lg:pb-12 lg:pt-6"
+        >
+          <div className="mx-auto max-w-5xl">
+            <div className="mb-6 flex items-center justify-center gap-5">
+              <span className="h-px w-16 bg-[#C97B84]" />
+              <p className="text-xs font-medium uppercase tracking-[0.36em] text-[#C97B84]">
+                Skill
+              </p>
+              <span className="h-px w-16 bg-[#C97B84]" />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {skills.map(({ title, icon: Icon, items }) => (
-              <div
-                key={title}
-                className="flex-1 border-r border-[#1F1825] p-6 last:border-r-0"
-              >
-                <div className="mb-2 flex items-center gap-3">
-                  <Icon
-                    aria-hidden="true"
-                    className="size-6 text-[#C97B84]"
-                    strokeWidth={1.5}
-                  />
-                  <h3 className="font-semibold text-[#EDE6F0]">{title}</h3>
+                <div
+                  key={title}
+                  className="rounded-lg border border-[#15111A] bg-[#15111A]/70 p-5 text-center"
+                >
+                  <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full border border-[#C97B84]/30 bg-[#1F1825] text-[#C97B84]">
+                    <Icon aria-hidden="true" className="size-7" strokeWidth={1.5} />
+                  </div>
+                  <div className="mb-5 text-center">
+                    <h3 className="font-semibold text-[#EDE6F0]">{title}</h3>
+                  </div>
+                  <ul className="grid grid-cols-2 gap-3 text-xs text-[#8C8295]">
+                    {items.map(({ name, icon: SkillIcon }) => (
+                      <li
+                        key={name}
+                        className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-lg border border-[#1F1825] bg-[#1F1825] px-2 py-3"
+                      >
+                        <SkillIcon
+                          aria-hidden="true"
+                          className="size-5 text-[#C97B84]"
+                          strokeWidth={1.5}
+                        />
+                        <span className="leading-snug">{name}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="flex flex-wrap gap-2 text-xs text-[#8C8295]">
-                  {items.map((item) => (
-                    <li key={item} className="flex items-center gap-2 rounded-full bg-[#1F1825] px-3 py-1">
-                      <span className="size-0.5 rounded-full bg-[#8C8295]" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-              </div>
+              ))}
             </div>
           </div>
+        </div>
       </div>
     </section>
   );

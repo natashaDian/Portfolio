@@ -63,9 +63,8 @@ export default function HeroSection() {
               />
             </a>
             <a
-              href="https://binusianorg-my.sharepoint.com/personal/natasha_mahardita_binus_ac_id/_layouts/15/guestaccess.aspx?share=EQC7OQAIAkhNqWum2iEQjU4BJKbheZl_1O9hcEg_NBxgQg&e=tYyTXi"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/CV_NatashaDianMahardita_ATS.pdf"
+              download="Natasha Dian Mahardita CV.pdf"
               className="inline-flex h-12 items-center gap-3 rounded-full border border-[#1F1825] bg-[#1F1825] px-5 text-xs font-medium uppercase tracking-[0.18em] text-[#EDE6F0] transition duration-300 hover:border-[#7C81A6] hover:text-[#7C81A6]"
             >
               <FileText aria-hidden="true" className="size-4" />
