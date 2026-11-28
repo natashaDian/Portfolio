@@ -12,7 +12,7 @@ const experiences = [
     description:
       "Internship role focused on Oracle EBS, PL/SQL, and workflow customization to enhance business processses and deliver reliable value.",
     icon: BriefcaseBusiness,
-    photo: "/images/dummy.svg",
+    photo: "/images/ERPOracle.jpeg",
     link: ""
   },
   {
@@ -32,7 +32,7 @@ const experiences = [
     description:
       "Assisted in promoting Binus University through various high school events, performed data entry, telemarketing as customer service at admission, served as MC as multiple official events.",
     icon: Sparkles,
-    photo: "/images/dummy.svg",
+    photo: "/images/MarketignTeam.jpeg",
     link: ""
   },
   {
@@ -42,7 +42,7 @@ const experiences = [
     description:
       "Led a team of freshmen within one year to help them transition into university life, including assisting their academic and social integration.",
     icon: Users,
-    photo: "/images/dummy.svg",
+    photo: "/images/FreshmanPartner.jpeg",
     link: ""
   },
 ];
@@ -145,7 +145,7 @@ export default function ExperienceSection() {
                       isLeft ? "lg:col-start-3" : "lg:col-start-1"
                     }`}
                   >
-                    <div className="relative h-56 w-full max-w-[260px] overflow-hidden rounded-3xl border border-[#7C81A6]/20 bg-[#15111A] shadow-[0_0_24px_rgba(0,0,0,0.15)]">
+                    <div className="relative h-65 w-full max-w-[400px] overflow-hidden rounded-3xl border border-[#7C81A6]/20 bg-[#15111A] shadow-[0_0_24px_rgba(0,0,0,0.15)]">
                       {photo ? (
                         <Image
                           src={photo}

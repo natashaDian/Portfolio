@@ -191,13 +191,12 @@ export default function ProfileSection() {
         </h2>
         <div className="allign-justify">
           <p className="mt-7 text-sm leading-8 text-[#8C8295]">
-            Hi, I&apos;m Natasha Dian Mahardita, a 6th-semester Computer Science undergraduate student at BINUS University, currently pursuing an internship as an ERP Specialist.
-            I have a strong interest and passion for the data field, which led me to specialize in database-focused Computer Science studies.
+            Hi, I&apos;m Natasha Dian Mahardita, a 7th-semester Computer Science student at BINUS University, 
+            currently interning as an ERP Specialist. My passion for data led me to specialize in databases
           </p>
           <p className="mt-5 text-sm leading-8 text-[#8C8295]">
-            Through this journey, I aim to build my career as a professional Data Engineer, ERP Specialist, and Backend Developer.
-            Beyond data and backend development, I also enjoy building websites and understanding their workflows, from the technical structure to the overall user experience.
-            With the skills and knowledge I continue to develop, I aspire to become a professional IT developer who creates impactful and reliable solutions.
+            I&apos;m building my career as a Data Engineer, ERP Specialist, and Backend Developer. I also enjoy building websites, 
+            from the technical structure to the user experience, and I aim to create reliable, impactful solutions.
           </p>
         </div>
       </div>
