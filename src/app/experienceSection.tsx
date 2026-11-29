@@ -10,7 +10,7 @@ const experiences = [
     title: "ERP Specialist (Oracle)",
     tag: "Internship",
     description:
-      "Internship role focused on Oracle EBS, PL/SQL, and workflow customization to enhance business processses and deliver reliable value.",
+      "Internship role focused on Oracle EBS, PL/SQL, and workflow customization to enhance business processes and deliver reliable value.",
     icon: BriefcaseBusiness,
     photo: "/images/ERPOracle.jpeg",
     link: ""
@@ -30,7 +30,7 @@ const experiences = [
     title: "Marketing Team",
     tag: "Part Time Job",
     description:
-      "Assisted in promoting Binus University through various high school events, performed data entry, telemarketing as customer service at admission, served as MC as multiple official events.",
+      "Assisted in promoting Binus University through various high school events, performed data entry, telemarketing as customer service at admission, served as MC at multiple official events.",
     icon: Sparkles,
     photo: "/images/MarketignTeam.jpeg",
     link: ""
@@ -76,7 +76,7 @@ export default function ExperienceSection() {
           <p className="text-xs font-medium uppercase tracking-[0.36em] text-[#C97B84]">
             Experiences
           </p>
-          <h2 className="mt-5 max-w-2xl text-2xl font-semibold leading-tight text-[#EDE6F0] sm:text-5xl">
+          <h2 className="mt-5 max-w-2xl text-3xl font-semibold leading-tight text-[#EDE6F0] sm:text-4xl">
               Hello World started with
               <span className="sr-only">...</span>
               <span aria-hidden="true" className="inline-flex w-10 text-[#EDE6F0]">
@@ -85,7 +85,6 @@ export default function ExperienceSection() {
                 <span className="animate-project-dot">.</span>
               </span>
             </h2>
-          <span className="h-px flex-1 bg-[#1F1825]" />
         </div>
 
         <div className="relative mt-16">
@@ -120,9 +119,9 @@ export default function ExperienceSection() {
                       <p className="text-sm font-semibold tracking-[0.16em] text-[#EDE6F0] group-hover:text-[#15111A]">
                         {period}
                       </p>
-                      <h2 className="mt-3 text-2xl font-semibold leading-tight text-[#EDE6F0] group-hover:text-[#15111A] sm:text-3xl">
+                      <h3 className="mt-3 text-2xl font-semibold leading-tight text-[#EDE6F0] group-hover:text-[#15111A] sm:text-3xl">
                         {title}
-                      </h2>
+                      </h3>
                       <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#C97B84]/10 px-3 py-1 text-xs text-[#C97B84] group-hover:text-[#15111A] group-hover:bg-[#C97B84]/20">
                         <Icon aria-hidden="true" className="size-3" strokeWidth={1.5} />
                         {tag}

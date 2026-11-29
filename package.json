@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@iconify-icons/devicon-plain": "^2.0.19",
+    "@iconify-icons/simple-icons": "^2.0.11",
     "animate.css": "^4.1.1",
     "lucide-react": "^0.544.0",
     "next": "^16.2.9",

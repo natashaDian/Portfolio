@@ -76,10 +76,10 @@ export default async function ProjectDetailPage({
             <p className="text-xs font-medium uppercase tracking-[0.36em] text-[#C97B84]">
               {project.type} Project
             </p>
-            <h1 className="mt-5 text-3xl font-semibold leading-tight text-[#EDE6F0] sm:text-5xl">
+            <h1 className="mt-5 text-3xl font-semibold leading-tight text-[#EDE6F0] sm:text-4xl">
               {project.name}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-[#8C8295]">
+            <p className="mt-6 max-w-2xl text-sm leading-8 text-[#8C8295]">
               {project.description}
             </p>
 

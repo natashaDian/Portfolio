@@ -1,28 +1,43 @@
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
-import type { IconType } from "react-icons";
-import { BookOpenText, Code2, DatabaseZap, type LucideIcon } from "lucide-react";
-import { FaAws, FaFileExcel, FaJava } from "react-icons/fa";
-import {
-  SiApacheairflow,
-  SiApachekafka,
-  SiApachespark,
-  SiDocker,
-  SiGooglecloud,
-  SiGrafana,
-  SiLinux,
-  SiMysql,
-  SiPostgresql,
-  SiPython,
-  SiReact,
-  SiSap,
-} from "react-icons/si";
+import { BookOpenText, type LucideIcon } from "lucide-react";
+import oracle from "@iconify-icons/simple-icons/oracle";
+import sap from "@iconify-icons/simple-icons/sap";
+import postgresql from "@iconify-icons/simple-icons/postgresql";
+import mysql from "@iconify-icons/simple-icons/mysql";
+import apachekafka from "@iconify-icons/simple-icons/apachekafka";
+import apachespark from "@iconify-icons/simple-icons/apachespark";
+import apacheairflow from "@iconify-icons/simple-icons/apacheairflow";
+import docker from "@iconify-icons/simple-icons/docker";
+import grafana from "@iconify-icons/simple-icons/grafana";
+import amazonaws from "@iconify-icons/simple-icons/amazonaws";
+import googlecloud from "@iconify-icons/simple-icons/googlecloud";
+import python from "@iconify-icons/simple-icons/python";
+import react from "@iconify-icons/simple-icons/react";
+import linux from "@iconify-icons/simple-icons/linux";
+import microsoftexcel from "@iconify-icons/simple-icons/microsoftexcel";
+import plsql from "@iconify-icons/devicon-plain/plsql";
+import java from "@iconify-icons/devicon-plain/java";
 
-type SkillIcon = IconType | LucideIcon;
+type IconData = { body: string; width?: number; height?: number };
+
+// Renders an Iconify icon as inline SVG. It uses currentColor, so the group tint applies.
+function Logo({ data, className }: { data: IconData; className?: string }) {
+  return (
+    <svg
+      viewBox={`0 0 ${data.width ?? 24} ${data.height ?? 24}`}
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+      dangerouslySetInnerHTML={{ __html: data.body }}
+    />
+  );
+}
 
 type Skill = {
   name: string;
-  icon: SkillIcon;
+  logo?: IconData; // brand logo
+  icon?: LucideIcon; // generic icon, for skills with no logo
 };
 
 type SkillGroup = {
@@ -37,87 +52,44 @@ const skillGroups: SkillGroup[] = [
     label: "Database",
     color: "#C97B84",
     items: [
-      { name: "Oracle EBS", icon: DatabaseZap },
-      { name: "PL/SQL", icon: Code2 },
-      { name: "SAP", icon: SiSap },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "MySQL", icon: SiMysql },
+      { name: "Oracle EBS", logo: oracle },
+      { name: "PL/SQL", logo: plsql },
+      { name: "SAP", logo: sap },
+      { name: "PostgreSQL", logo: postgresql },
+      { name: "MySQL", logo: mysql },
     ],
   },
   {
     label: "Data engineering",
     color: "#7C81A6",
     items: [
-      { name: "Kafka", icon: SiApachekafka },
-      { name: "Spark", icon: SiApachespark },
-      { name: "Airflow", icon: SiApacheairflow },
-      { name: "Docker", icon: SiDocker },
-      { name: "Grafana", icon: SiGrafana },
-      { name: "AWS", icon: FaAws },
-      { name: "GCP", icon: SiGooglecloud },
+      { name: "Kafka", logo: apachekafka },
+      { name: "Spark", logo: apachespark },
+      { name: "Airflow", logo: apacheairflow },
+      { name: "Docker", logo: docker },
+      { name: "Grafana", logo: grafana },
+      { name: "AWS", logo: amazonaws },
+      { name: "GCP", logo: googlecloud },
     ],
   },
   {
     label: "Programming",
     color: "#D9A66B",
     items: [
-      { name: "Python", icon: SiPython },
-      { name: "Java", icon: FaJava },
-      { name: "React", icon: SiReact },
+      { name: "Python", logo: python },
+      { name: "Java", logo: java },
+      { name: "React", logo: react },
     ],
   },
   {
     label: "Tools",
     color: "#7FA99B",
     items: [
-      { name: "Linux", icon: SiLinux },
-      { name: "Excel", icon: FaFileExcel },
-      { name: "Documentation", icon: BookOpenText },
+      { name: "Linux", logo: linux },
+      { name: "Excel", logo: microsoftexcel }
     ],
   },
 ];
-
-// Scoped to this section. Move into globals.css if you prefer.
-const marqueeStyles = `
-@keyframes skill-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.skill-marquee {
-  overflow: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #2E2434 transparent;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-.skill-track {
-  display: flex;
-  width: max-content;
-  animation: skill-marquee 55s linear infinite;
-}
-.skill-marquee:hover .skill-track,
-.skill-marquee:focus-within .skill-track {
-  animation-play-state: paused;
-}
-.skill-chip {
-  background: color-mix(in srgb, var(--g) 16%, transparent);
-  border-color: color-mix(in srgb, var(--g) 55%, transparent);
-}
-.skill-chip svg { color: var(--g); }
-.skill-chip:hover {
-  background: color-mix(in srgb, var(--g) 28%, transparent);
-  border-color: var(--g);
-}
-.skill-hint { display: none; }
-@media (max-width: 639px), (prefers-reduced-motion: reduce) {
-  .skill-track { animation: none; padding-inline: 2rem; }
-  .skill-clone { display: none; }
-  .skill-marquee { overflow-x: auto; }
-}
-@media (max-width: 639px) {
-  .skill-hint { display: block; }
-}
-`;
 
 export default function ProfileSection() {
   return (
@@ -125,7 +97,6 @@ export default function ProfileSection() {
       id="profile"
       className="grid grid-cols-1 bg-[#15111A] px-6 py-12 text-[#EDE6F0] sm:px-10 lg:grid-cols-2 lg:px-24"
     >
-      <style>{marqueeStyles}</style>
       <div
         id="skill"
         className="min-w-0 pb-8 pt-4 lg:col-span-2 lg:pb-12 lg:pt-6"
@@ -142,32 +113,33 @@ export default function ProfileSection() {
 
         <div className="skill-marquee -mx-6 sm:-mx-10 lg:-mx-24">
           <div className="skill-track">
-            {[false, true].map((isClone) => (
+            {[0, 1, 2, 3].map((copy) => (
               <ul
-                key={isClone ? "clone" : "original"}
-                aria-hidden={isClone || undefined}
-                className={isClone ? "skill-clone flex shrink-0" : "flex shrink-0"}
+                key={copy}
+                aria-hidden={copy > 0 || undefined}
+                className={copy > 0 ? "skill-clone flex shrink-0" : "flex shrink-0"}
               >
                 {skillGroups.map((group) => (
                   <Fragment key={group.label}>
-                    <li
-                      aria-hidden="true"
-                      className="ml-1 mr-3.5 inline-flex items-center whitespace-nowrap border-l border-[#2E2434] pl-4 text-[11px] uppercase tracking-[0.2em] text-[#8C8295]"
-                    >
-                      {group.label}
-                    </li>
-                    {group.items.map(({ name, icon: Icon }) => (
+                    {group.items.map(({ name, logo, icon: Icon }) => (
                       <li
                         key={name}
+                        title={name}
+                        aria-label={name}
                         style={{ "--g": group.color } as CSSProperties}
-                        className="skill-chip mr-3 inline-flex items-center gap-2 whitespace-nowrap rounded-full border-[0.5px] px-4 py-[9px] text-sm text-[#EDE6F0] transition-colors"
+                        className="skill-chip mr-3 inline-flex size-12 shrink-0 items-center justify-center rounded-full border-[0.5px] transition-colors"
                       >
-                        <Icon
-                          aria-hidden="true"
-                          className="size-[18px]"
-                          strokeWidth={1.75}
-                        />
-                        <span>{name}</span>
+                        {logo ? (
+                          <Logo data={logo} className="size-6" />
+                        ) : (
+                          Icon && (
+                            <Icon
+                              aria-hidden="true"
+                              className="size-6"
+                              strokeWidth={1.75}
+                            />
+                          )
+                        )}
                       </li>
                     ))}
                   </Fragment>
@@ -189,10 +161,10 @@ export default function ProfileSection() {
           Hello!
           <br />
         </h2>
-        <div className="allign-justify">
+        <div className="text-justify">
           <p className="mt-7 text-sm leading-8 text-[#8C8295]">
             Hi, I&apos;m Natasha Dian Mahardita, a 7th-semester Computer Science student at BINUS University, 
-            currently interning as an ERP Specialist. My passion for data led me to specialize in databases
+            currently interning as an ERP Specialist. My passion for data led me to specialize in databases.
           </p>
           <p className="mt-5 text-sm leading-8 text-[#8C8295]">
             I&apos;m building my career as a Data Engineer, ERP Specialist, and Backend Developer. I also enjoy building websites, 

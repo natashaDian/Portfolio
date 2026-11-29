@@ -186,17 +186,13 @@ body {
 }
 
 [data-active="true"] p,
-[data-active="true"] h2,
+[data-active="true"] h3,
 [data-active="true"] span {
   color: #15111A !important;
 }
 
 [data-active="true"] .inline-flex {
   background-color: rgba(201, 123, 132, 0.1) !important;
-}
-
-.animate-timeline-dot {
-  animation: timeline-dot-travel 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,3 +209,44 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* Skills strip marquee (ProfileSection). 4 copies, so -25% = exactly one copy. */
+@keyframes skill-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); } /* 4 copies, so -25% = exactly one copy */
+}
+.skill-marquee {
+  overflow: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #2E2434 transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.skill-track {
+  display: flex;
+  width: max-content;
+  animation: skill-marquee 25s linear infinite;
+}
+.skill-marquee:hover .skill-track,
+.skill-marquee:focus-within .skill-track {
+  animation-play-state: paused;
+}
+.skill-chip {
+  background: color-mix(in srgb, var(--g) 16%, transparent);
+  border-color: color-mix(in srgb, var(--g) 55%, transparent);
+}
+.skill-chip svg { color: var(--g); }
+.skill-chip:hover {
+  background: color-mix(in srgb, var(--g) 28%, transparent);
+  border-color: var(--g);
+}
+.skill-hint { display: none; }
+@media (max-width: 639px), (prefers-reduced-motion: reduce) {
+  .skill-track { animation: none; padding-inline: 2rem; }
+  .skill-clone { display: none; }
+  .skill-marquee { overflow-x: auto; }
+}
+@media (max-width: 639px) {
+  .skill-hint { display: block; }
+}
+

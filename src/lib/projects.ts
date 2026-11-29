@@ -85,6 +85,18 @@ export const projects: Project[] = [
     startingAt: "2024-06-14",
     photo: "/images/ASEANDSE.png",
   },
+  {
+    slug: "hacknation-bazzup-website",
+    name: "Hackathon by UNISKA: Bazzup Website",
+    tag: "Lomba",
+    description:
+      "A web application for a hackathon competition, focusing on solving market problem challenges with a user-friendly interface and efficient functionality.",
+    type: "Software",
+    status: "Complete",
+    link: "https://bazzup.vercel.app",
+    startingAt: "2026-09-19",
+    photo: "/images/bazzupWebsite.png",
+  },
 ];
 
 export const projectTypes: ProjectType[] = ["Data", "Software"];

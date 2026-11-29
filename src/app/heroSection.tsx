@@ -9,7 +9,7 @@ const roles = [
   "Oracle EBS Developer",
   "Data Engineer",
   "ERP Specialist",
-  "BackEnd Developer",
+  "Backend Developer",
 ];
 
 export default function HeroSection() {
@@ -46,7 +46,7 @@ export default function HeroSection() {
               {role}
             </span>
           </p>
-          <p className="mt-8 max-w-md text-base leading-8 text-[#8C8295]">
+          <p className="mt-8 max-w-md text-sm leading-8 text-[#8C8295]">
             I build data-driven ERP projects with scalable backend systems that transform business data into 
             practical solutions, improving business processes and digital workflows.
           </p>
