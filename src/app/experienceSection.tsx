@@ -22,7 +22,7 @@ const experiences = [
     description:
       "Developed data engineering skills within 6 months to graduate, worked on case studies from several companies.",
     icon: Database,
-    photo: "/images/dummy.svg",
+    photo: "/images/dibimbing.jpeg",
     link: ""
   },
   {

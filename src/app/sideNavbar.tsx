@@ -57,15 +57,35 @@ function cn(...classes: Array<string | false>) {
 export default function SideNavbar() {
   const [activeHash, setActiveHash] = useState("#home");
 
+  // Highlight the section the user is looking at. A section counts as "in view"
+  // when it crosses a thin line just under the middle of the screen.
   useEffect(() => {
-    const updateActiveHash = () => {
-      setActiveHash(window.location.hash || "#home");
+    const sections = navItems
+      .map(({ href }) => document.getElementById(href.slice(1)))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveHash(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-45% 0px -55% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+
+    // The last section may never reach the middle line, so mark it active at the bottom.
+    const onScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) setActiveHash(navItems[navItems.length - 1].href);
     };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    updateActiveHash();
-    window.addEventListener("hashchange", updateActiveHash);
-
-    return () => window.removeEventListener("hashchange", updateActiveHash);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

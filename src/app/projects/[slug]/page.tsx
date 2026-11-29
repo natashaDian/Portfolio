@@ -53,9 +53,13 @@ export default async function ProjectDetailPage({
       <div className="mx-auto max-w-6xl">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#C97B84] transition duration-300 hover:text-[#EDE6F0]"
+          scroll={false}
+          className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#C97B84] transition-colors duration-300 hover:text-[#EDE6F0]"
         >
-          <ArrowLeft aria-hidden="true" className="size-4" />
+          <ArrowLeft
+            aria-hidden="true"
+            className="size-4 transition-transform duration-300 group-hover:-translate-x-1 motion-reduce:transform-none"
+          />
           Back to projects
         </Link>
 
